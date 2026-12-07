@@ -36,6 +36,12 @@ YOURUSERNAME ALL=(ALL) NOPASSWD: ALL
 
 你也可以选择将其追加到 `/etc/sudoers` 文件中。
 
+或者，直接执行以下命令：
+
+```bash
+echo "${USER} ALL=(ALL) NOPASSWD:ALL" | sudo tee "/etc/sudoers.d/${USER}"
+```
+
 ### 3.2. 在多次错误输入后用户被锁定
 
 可以修改文件 `/etc/security/faillock.conf` 来改变用户允许输入密码错误的次数。
